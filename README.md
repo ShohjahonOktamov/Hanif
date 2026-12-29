@@ -1,56 +1,47 @@
-# Welcome to your Expo app 👋
+# Hanif
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Hanif is an Android prayer-times app for Uzbek speakers. It is being developed with Uzbek Latin and Cyrillic script options, Hanafi Asr calculation, and a Qibla compass.
 
-## Get started
+## Current features
 
-1. Install dependencies
+- Choose Uzbek Latin or Cyrillic on first launch.
+- Use the device location or search for a city to set prayer-time coordinates.
+- View today's prayer times and a live countdown to the next prayer.
+- Open a Qibla screen that shows the bearing to the Kaaba and follows the phone's compass heading.
+- Store the selected language and location on the device.
 
-   ```bash
-   npm install
-   ```
+## Prayer-time calculation
 
-2. Start the app
+Prayer times are calculated on the device with the [`adhan`](https://github.com/batoulapps/adhan-js) JavaScript library. The current code uses `CalculationMethod.Other()` with Fajr at 15.5°, Isha at 15.5°, Hanafi Asr, and a four-minute Maghrib adjustment. These are the app's current settings; they should be compared against a trusted local timetable before treating the results as authoritative.
 
-   ```bash
-   npx expo start
-   ```
+City search uses the Open-Meteo geocoding API and requires an internet connection. Prayer-time calculation itself uses the selected coordinates locally.
 
-In the output, you'll find options to open the app in a
+## Run the app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Requirements: Node.js and npm.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Open Expo Go on an Android phone and scan the QR code. If the phone cannot reach the development server on the local network, try:
 
-### Other setup steps
+```sh
+npx expo start --tunnel
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Project structure
 
-## Learn more
+- `src/app/index.tsx` — language and location setup, prayer times, and countdown.
+- `src/app/qibla.tsx` — Qibla bearing and device compass screen.
+- `app.json` — Expo app configuration and location permission text.
+- `eas.json` — EAS Build profiles.
 
-To learn more about developing your project with Expo, look at the following resources:
+The Qibla pointer needs a device with a compass sensor. Expo Go and emulators may behave differently from a standalone Android build, so check the compass on a physical phone.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Built with
 
-## Join the community
+Expo SDK 58, React Native, Expo Router, Expo Location, AsyncStorage, `adhan`, and `lucide-react-native`.
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Copyright © 2026 Shohjahon O'ktamov. All rights reserved. You may view and run this project solely to evaluate my MIT Maker Portfolio submission. No other permission to use, copy, modify, or redistribute the code or assets is granted.
