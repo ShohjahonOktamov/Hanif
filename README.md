@@ -44,4 +44,8 @@ The Qibla pointer needs a device with a compass sensor. Expo Go and emulators ma
 
 Expo SDK 58, React Native, Expo Router, Expo Location, AsyncStorage, `adhan`, and `lucide-react-native`.
 
-Copyright © 2026 Shohjahon O'ktamov. All rights reserved. You may view and run this project solely to evaluate my MIT Maker Portfolio submission. No other permission to use, copy, modify, or redistribute the code or assets is granted.
+Copyright © 2026 Shohjahon O'ktamov.
+All rights reserved.
+You may view and run this project solely to evaluate my MIT Maker Portfolio submission. No other permission to use, copy, modify, or redistribute the code or assets is granted.
+
+This project is proprietary. See [LICENSE](LICENSE).
