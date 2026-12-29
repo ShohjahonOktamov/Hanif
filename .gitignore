@@ -45,3 +45,12 @@ example
 # Android build artifacts
 *.apk
 *.aab
+
+# VS Code
+.vscode/
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr/
